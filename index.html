@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Service Explained — Custom Animated Explainers</title>
+  <meta name="description" content="Custom animated explainer ads built around your business, in your brand colours, answering the questions your prospects ask before they ever book.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Your Service Explained",
+    "url": "https://yourserviceexplained.com",
+    "email": "jack@yourserviceexplained.com"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f9fc;
+      --ink: #0b0f17;
+      --muted: #5b6474;
+      --border: #e5e9f0;
+      --blue: #0066ff;
+      --blue-hover: #0052cc;
+      --blue-soft: #eef4ff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px rgba(0, 102, 255, 0.22);
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-lg {
+      padding: 14px 30px;
+      font-size: 15px;
+      min-width: 210px;
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      border: 1px solid #dbe7ff;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 24px 72px;
+      text-align: center;
+    }
+
+    .wave-bg {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      min-width: 1100px;
+      max-width: 1600px;
+      height: 360px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin: 0 auto 28px;
+      max-width: 22ch;
+      color: var(--ink);
+    }
+
+    .hl {
+      color: var(--blue);
+    }
+
+    .vsl-wrap {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(11, 15, 23, 0.10);
+      background: #f8f9fb;
+    }
+
+    .vsl-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background-color: #f8f9fb;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .vsl-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 45%, rgba(226, 232, 240, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .vsl-big {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(46px, 7vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .vsl-sub {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .vsl-bar {
+      background: linear-gradient(90deg, #4b74ff 0%, #3b63f6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .vsl-progress {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 99px;
+      margin: 0 14px;
+      position: relative;
+    }
+
+    .vsl-progress::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 99px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      padding: 72px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section.alt {
+      background: var(--surface);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin: 0 0 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .gap-summary {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+
+    .gap-summary p {
+      margin: 0 0 12px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .step-card .step-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 8px;
+    }
+
+    .step-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .fit-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .fit-card.blue {
+      border-color: #cfe0ff;
+      background: #f8fbff;
+    }
+
+    .fit-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .fit-card.blue h3 {
+      color: var(--blue);
+    }
+
+    .fit-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-box {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 16.5px;
+      margin: 0 0 14px;
+    }
+
+    .cta-box {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 52px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+
+    .cta-box p {
+      color: #b6c0d1;
+      max-width: 52ch;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .foot {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .lead-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 620px;
+      margin: 0 auto 12px;
+    }
+
+    .lead-form input[type="email"] {
+      flex: 1 1 260px;
+      min-width: 240px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .lead-form input[type="email"]:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .lead-form .btn-lg { border: 0; cursor: pointer; font-family: inherit; }
+
+    .under-form { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+    .under-form a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .cards-3, .steps-grid, .two-col { grid-template-columns: 1fr; }
+      .hero { padding: 40px 18px 54px; }
+      .section { padding: 48px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">
+        <span class="brand-mark"></span>
+        Your Service Explained
+      </a>
+      <div class="nav-links">
+        <a href="#gap">Why Explainers</a>
+        <a href="#how">How It Works</a>
+        <a href="#fit">Who It's For</a>
+        <a href="#about">About</a>
+      </div>
+      <a href="https://calendly.com/jackstewart-ai/ai-upgrade-call" class="btn">Apply to work with me</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="wave-bg" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="wg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3b6ef6" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#3b6ef6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M0 190 C 260 90, 460 280, 720 180 C 980 80, 1180 260, 1440 150" stroke="#4c7bf7" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="3 6"/>
+        <path d="M0 210 C 280 120, 480 300, 740 195 C 1000 90, 1200 280, 1440 175" stroke="#4c7bf7" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="2 5"/>
+        <path d="M0 165 C 240 240, 480 110, 720 205 C 960 295, 1200 120, 1440 210" stroke="#6366f1" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="2 6"/>
+        <path d="M0 230 C 300 140, 520 270, 760 170 C 1020 75, 1220 240, 1440 190" stroke="#0066ff" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <ellipse cx="720" cy="180" rx="680" ry="120" fill="url(#wg)"/>
+      </svg>
+
+      <div class="hero-inner">
+        <p class="eyebrow">Custom Animated Explainers for Service Businesses</p>
+        <h1>Stop explaining the same thing <span class="hl">on every first call</span></h1>
+
+        <form class="lead-form" action="https://formsubmit.co/contact@jackdstewart.com" method="POST">
+          <input type="email" name="email" required placeholder="you@yourbusiness.ie" aria-label="Your email">
+          <input type="hidden" name="_subject" value="New lead from yourserviceexplained.com">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://yourserviceexplained.com/thanks.html">
+          <button type="submit" class="btn btn-lg">Send me the 60-second explainer</button>
+        </form>
+        <p class="under-form">Or <a href="https://calendly.com/jackstewart-ai/ai-upgrade-call">book a 30-minute call</a> straight away.</p>
+        <div class="hero-actions">
+          <span class="pill-note"><span class="pill-dot"></span>30-min call &middot; Zero filming</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gap" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>The gap in how service businesses <span class="hl">explain themselves</span></h2>
+          <p>Most service businesses are stuck with three bad options when they market online.</p>
+        </div>
+
+        <div class="cards-3">
+          <div class="card">
+            <span class="card-num">1</span>
+            <h3>Film it all yourself</h3>
+            <p>Spend hours scripting, setting up a camera, and re-recording takes you do not have time for.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">2</span>
+            <h3>Generic AI posters</h3>
+            <p>Post the same static templates every other business in your area uses. Customers spot them immediately, and it makes an established business look cheap.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">3</span>
+            <h3>$3,000–$10,000 studios</h3>
+            <p>Pay thousands per minute to a traditional studio and still get a pretty video that never answers why a prospect should book with you.</p>
+          </div>
+        </div>
+
+        <div class="gap-summary">
+          <p>What used to cost thousands at a corporate studio is now possible to build specifically around your business, in your colours, at a fraction of that cost.</p>
+          <p>We take the exact questions, misconceptions, and objections that come up on your calls every week and turn them into short, custom animated explainers before a prospect ever picks up the phone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Built around your expertise, with your sign-off at every step.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-kicker">Step 01</span>
+            <h3>One 30-minute call</h3>
+            <p>We pull the 3 to 5 questions and objections you answer on repeat every week.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-kicker">Step 02</span>
+            <h3>You approve everything first</h3>
+            <p>You sign off on the analogy, script, and visual style before a single frame is rendered. Your compliance lines and licence details stay with you.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-kicker">Step 03</span>
+            <h3>Built to reuse</h3>
+            <p>Once your visual world is built, every future video reuses it so you can build a full library without starting from scratch or ever filming yourself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fit" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Who this is for</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="fit-card blue">
+            <h3>Good fit</h3>
+            <p>Advice-driven service owners in Dublin who are already marketing or taking calls and want prospects arriving already understanding how they work.</p>
+          </div>
+          <div class="fit-card">
+            <h3>Not a fit</h3>
+            <p>Anyone looking for cheap templates, guaranteed lead numbers from a single ad, or compliance sign-off. You sign off on every word and every claim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>About</h2>
+        </div>
+        <div class="about-box">
+          <p>I'm Jack Stewart. I've been paying for AI image tools since January 2023 and making AI video since July 2023. I tried selling this to businesses in 2024 and 2025, and the honest truth is the tech wasn't ready. Quality was too low or every video took too long.</p>
+          <p>Now the pipeline works. You bring the expertise you already explain on calls every day, and I turn it into custom animated explainers built specifically for your business.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" class="section" style="padding-top: 20px; border-top: none;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to take the repeat explanations off your calls?</h2>
+          <p>Book a 30-minute call. We'll walk through the questions you answer most and whether a custom explainer fits your business.</p>
+          <a href="https://calendly.com/jackstewart-ai/ai-upgrade-call" class="btn btn-lg">Apply to work with me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span>Your Service Explained</span>
+      <a href="mailto:contact@jackdstewart.com">contact@jackdstewart.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
